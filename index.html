@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Groupe Nara — L'automobile d'exception</title>
+<meta name="description" content="Groupe Nara, dirigé par Kévin Nara : GT Cars (showroom premium à Genay), Power Drive et GT Associé. La passion automobile, de l'achat à la revente." />
+<meta property="og:title" content="Groupe Nara — L'automobile d'exception" />
+<meta property="og:description" content="GT Cars, Power Drive, GT Associé — le groupe automobile de Kévin Nara." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="theme-color" content="#0E0E10" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --carbon:#0E0E10; --carbon2:#141418; --panel:#1A1A20; --panel2:#202027;
+    --yellow:#F4C400; --yellow-d:#DCAE00; --yellow-soft:rgba(244,196,0,.12);
+    --txt:#ECECEE; --muted:#9A9AA1; --line:rgba(255,255,255,.09);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;background:var(--carbon);color:var(--txt);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .yellow{color:var(--yellow)}
+
+  /* ---- Header ---- */
+  header{position:sticky;top:0;z-index:50;background:rgba(14,14,16,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:2px;font-weight:800;font-size:19px}
+  .brand .box{background:var(--yellow);color:var(--carbon);padding:2px 9px;border-radius:7px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:14px;color:var(--muted);font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--txt)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 20px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:all .2s;font-family:'Inter',sans-serif}
+  .btn-y{background:var(--yellow);color:var(--carbon)}
+  .btn-y:hover{background:var(--yellow-d)}
+  .btn-ghost{border-color:var(--line);color:var(--txt)}
+  .btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+  .menu-toggle{display:none;background:none;border:0;color:var(--txt);font-size:24px;cursor:pointer}
+
+  /* ---- Hero ---- */
+  .hero{position:relative;padding:120px 0 110px;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-30%;right:-10%;width:780px;height:780px;
+    background:radial-gradient(circle,rgba(244,196,0,.16),transparent 62%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:54px 54px;mask-image:radial-gradient(circle at 70% 20%,#000,transparent 70%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:2}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);border:1px solid var(--line);padding:7px 14px;border-radius:99px;margin-bottom:26px}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+  .hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;line-height:1.04;max-width:14ch}
+  .hero p.lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:54ch;margin:24px 0 36px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:44px;margin-top:64px;flex-wrap:wrap}
+  .stat .n{font-family:'Sora';font-size:34px;font-weight:800;color:var(--txt)}
+  .stat .l{font-size:13px;color:var(--muted)}
+
+  /* ---- Sections ---- */
+  section{padding:96px 0}
+  .sec-label{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+  .sec-title{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1;max-width:18ch}
+  .sec-sub{color:var(--muted);max-width:60ch;margin-top:16px;font-size:16.5px}
+
+  /* ---- Dirigeant ---- */
+  .lead-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:54px;align-items:center}
+  .portrait{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .bulle{width:clamp(180px,22vw,240px);aspect-ratio:1;border-radius:50%;background-image:url('assets/kevin.png');background-size:cover;background-position:center 12%;border:4px solid var(--yellow);box-shadow:0 0 0 10px rgba(244,196,0,.07)}
+  .portrait .role{font-size:13px;color:var(--yellow);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:22px}
+  .portrait .name{font-family:'Sora';font-weight:800;font-size:26px;margin-top:4px}
+  blockquote{border-left:2px solid var(--yellow);padding-left:20px;margin:26px 0;color:var(--txt);font-size:18px;font-style:italic}
+
+  /* ---- Enseignes ---- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+  .holding{display:flex;flex-direction:column;align-items:center;margin:48px 0 10px}
+  .h-box{background:linear-gradient(180deg,var(--panel),var(--carbon2));border:2px solid var(--yellow);border-radius:16px;padding:22px 30px;text-align:center;max-width:600px}
+  .h-box .h-tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:700;margin-bottom:6px}
+  .h-box .h-name{font-family:'Sora';font-weight:800;font-size:26px}
+  .h-box .h-sub{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+  .h-line{width:2px;height:34px;background:linear-gradient(var(--yellow),rgba(244,196,0,0))}
+  .h-caption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;margin:6px 0 2px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--carbon2));border:1px solid var(--line);border-radius:18px;padding:30px;position:relative;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(244,196,0,.4)}
+  .card .badge{position:absolute;top:22px;right:22px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+  .badge-live{background:var(--yellow);color:var(--carbon)}
+  .badge-soon{background:var(--panel2);color:var(--yellow);border:1px solid rgba(244,196,0,.3)}
+  .card .ico{width:52px;height:52px;border-radius:13px;background:var(--yellow-soft);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:20px;margin-bottom:22px}
+  .card h3{font-size:22px;font-weight:700;margin-bottom:8px}
+  .card .sub{font-size:13px;color:var(--yellow);font-weight:600;margin-bottom:14px}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .card ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .card li{font-size:14px;color:var(--txt);display:flex;gap:10px;align-items:flex-start}
+  .card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow);margin-top:8px;flex-shrink:0}
+  .pd-logo{width:88%;max-width:280px;height:auto;display:block;margin:4px 0 20px}
+  .pd-word{margin-bottom:18px}
+  .pd-word .pd-name{font-family:'Sora';font-weight:800;font-size:28px;color:#F3EFE6;letter-spacing:.02em}
+  .pd-word .pd-tag{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .card .clink{display:inline-flex;align-items:center;gap:7px;margin-top:20px;font-weight:600;font-size:14px;color:var(--yellow)}
+
+  /* ---- Associé ---- */
+  .assoc{background:linear-gradient(135deg,var(--carbon2),var(--carbon));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .assoc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:center}
+  .steps{display:flex;flex-direction:column;gap:18px;margin-top:30px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step .num{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--yellow);color:var(--carbon);font-family:'Sora';font-weight:800;display:flex;align-items:center;justify-content:center}
+  .step .t{font-weight:600}
+  .step .d{font-size:14px;color:var(--muted)}
+  .assoc-card{background:linear-gradient(180deg,var(--panel),var(--carbon2));border:1px solid rgba(244,196,0,.25);border-radius:20px;padding:34px;text-align:center}
+  .assoc-card .big{font-family:'Sora';font-weight:800;font-size:30px;line-height:1.15;margin-bottom:10px}
+  .assoc-card p{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+  .disclaimer{font-size:11.5px;color:#74747c;margin-top:18px;line-height:1.5}
+
+  /* ---- Contact ---- */
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .ci{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .ci .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .ci .v{font-size:16px;font-weight:600}
+  .ci a:hover{color:var(--yellow)}
+
+  /* ---- Formulaire ---- */
+  .form-grid{display:grid;grid-template-columns:1.25fr .8fr;gap:38px;margin-top:48px;align-items:start}
+  .frm{background:linear-gradient(180deg,var(--panel),var(--carbon2));border:1px solid var(--line);border-radius:18px;padding:28px}
+  .frm .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .f2{margin-bottom:14px}
+  .f2 label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:500}
+  .f2 label .req{color:var(--yellow)}
+  .frm input,.frm select,.frm textarea{width:100%;background:var(--carbon);border:1px solid var(--line);border-radius:10px;padding:12px 13px;color:var(--txt);font-family:inherit;font-size:14.5px;transition:border-color .2s}
+  .frm input::placeholder,.frm textarea::placeholder{color:#6c6c73}
+  .frm input:focus,.frm select:focus,.frm textarea:focus{outline:none;border-color:var(--yellow)}
+  .frm select{appearance:none;-webkit-appearance:none}
+  .frm option{background:var(--carbon2);color:var(--txt)}
+  .frm textarea{resize:vertical;min-height:84px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:6px 0 16px}
+  .consent input{width:auto;margin-top:3px;accent-color:var(--yellow)}
+  .form-note{font-size:11.5px;color:#74747c;margin-top:12px;line-height:1.5}
+  .form-status{font-size:14px;margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+  .form-status.ok{display:block;background:rgba(99,153,34,.14);color:#bfe39a;border:1px solid rgba(99,153,34,.35)}
+  .form-status.err{display:block;background:rgba(226,75,74,.12);color:#f0a3a3;border:1px solid rgba(226,75,74,.35)}
+
+  /* ---- Footer ---- */
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+
+  /* ---- Reveal ---- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---- Responsive ---- */
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .menu-toggle{display:block}
+    .lead-grid,.assoc-grid{grid-template-columns:1fr;gap:34px}
+    .cards,.contact-grid,.form-grid{grid-template-columns:1fr}
+    .frm .row{grid-template-columns:1fr}
+    section{padding:70px 0}
+    .stats{gap:30px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">GROUPE<span class="box">NARA</span></div>
+    <nav class="nav-links">
+      <a href="#groupe">Le dirigeant</a>
+      <a href="#enseignes">Le groupe</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display='flex'">≡</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:96px">
+  <div class="wrap">
+    <span class="kicker reveal"><span class="dot"></span> Groupe diversifié · Lyon &amp; La Réunion</span>
+    <h1 class="reveal">L'automobile d'exception, de la <span class="yellow">passion</span> à la performance.</h1>
+    <p class="lead reveal">Sous l'impulsion de Kévin Nara, Groupe Nara est une holding active dans le BTP, le négoce, l'immobilier, le recyclage et l'automobile — avec GT Cars et Power Drive comme enseignes automobiles.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-y" href="#enseignes">Découvrir nos enseignes</a>
+      <a class="btn btn-ghost" href="#contact">Demande d'information</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n">5</div><div class="l">secteurs d'activité</div></div>
+      <div class="stat"><div class="n">Genay <span class="yellow">69</span></div><div class="l">au cœur de la métropole de Lyon</div></div>
+      <div class="stat"><div class="n">Premium</div><div class="l">véhicules d'exception, sélectionnés</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LE GROUPE / DIRIGEANT -->
+<section id="groupe">
+  <div class="wrap">
+    <div class="reveal" style="max-width:780px">
+      <div class="sec-label">Le dirigeant</div>
+      <h2 class="sec-title">Un entrepreneur, une passion : l'automobile.</h2>
+      <p class="sec-sub">Entrepreneur dans l'âme, Kévin Nara dirige le <strong>Groupe Nara</strong>, une holding active dans le BTP, le négoce, l'immobilier, le recyclage et l'automobile. Passionné de belles mécaniques, il a fait de <strong>GT Cars</strong>, à Genay, une référence locale du premium — avec une exigence simple : transparence et service.</p>
+      <blockquote>« Des modèles qui nous font rêver, choisis avec exigence, et une relation de confiance avec chaque client. »</blockquote>
+      <p class="sec-sub" style="margin-top:0">Aujourd'hui, il structure l'ensemble de ces activités au sein de <strong>Groupe Nara</strong>, avec la même exigence de transparence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENSEIGNES -->
+<section id="enseignes" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Le Groupe Nara</div>
+      <h2 class="sec-title">Un groupe, plusieurs activités établies.</h2>
+      <p class="sec-sub">Groupe Nara est la <strong>holding</strong> — la société tête de groupe — qui détient et chapeaute l'ensemble des sociétés : BTP, négoce, automobile, immobilier, recyclage. Un écosystème réel et diversifié, auquel s'adosse le projet GT Associé.</p>
+    </div>
+
+    <div class="holding reveal">
+      <div class="h-box">
+        <div class="h-tag">Holding · tête de groupe</div>
+        <div class="h-name">GROUPE NARA</div>
+        <div class="h-sub">La société tête de groupe, qui détient et chapeaute l'ensemble des sociétés.</div>
+      </div>
+      <div class="h-line"></div>
+    </div>
+    <div class="h-caption reveal">Les sociétés du groupe</div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <span class="badge badge-live">En activité</span>
+        <img class="pd-logo" id="gtlogo" src="assets/gt-cars.png" alt="GT Cars — showroom premium à Genay" onerror="this.remove();var f=document.getElementById('gtword');if(f)f.style.display='block'" />
+        <div class="pd-word" id="gtword" style="display:none"><span class="pd-name">GT Cars</span><span class="pd-tag">Showroom premium · Genay</span></div>
+        <div class="sub">Showroom premium · Genay (69)</div>
+        <p>La vente de voitures et motos d'exception : un stock permanent révisé, garanti et tracé, dans un showroom dédié aux passionnés.</p>
+        <ul>
+          <li>Vente de véhicules premium toutes marques</li>
+          <li>Dépôt-vente, reprise et recherche personnalisée</li>
+          <li>Financement et livraison à domicile</li>
+        </ul>
+        <a class="clink" href="https://www.gtcars-lyon.fr/" target="_blank" rel="noopener">Visiter gtcars-lyon.fr →</a>
+      </div>
+
+      <div class="card reveal">
+        <span class="badge badge-soon">Prochainement</span>
+        <img class="pd-logo" id="pdlogo" src="assets/power-drive.png" alt="Power Drive — dépôt-vente, achat, reprise véhicules" onerror="this.remove();var f=document.getElementById('pdword');if(f)f.style.display='block'" />
+        <div class="pd-word" id="pdword" style="display:none"><span class="pd-name">Power Drive</span><span class="pd-tag">Dépôt-vente · Achat · Reprise véhicules</span></div>
+        <div class="sub">Second point de vente · Genay</div>
+        <p>Un nouveau point de vente dédié au dépôt-vente automobile, pour vendre votre véhicule en toute sérénité, avec le même soin et la même transparence.</p>
+        <ul>
+          <li>Dépôt-vente accompagné de A à Z</li>
+          <li>Estimation et mise en valeur du véhicule</li>
+          <li>Gestion administrative complète</li>
+        </ul>
+        <span class="clink" style="color:var(--muted)">Ouverture prochaine</span>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">NTA</div>
+        <h3>NTA Réunion</h3>
+        <div class="sub">BTP &amp; Travaux publics · La Réunion</div>
+        <p>Terrassement, démolition, aménagement et VRD.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">N'</div>
+        <h3>N'Négoces</h3>
+        <div class="sub">Négoce</div>
+        <p>Import et export.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico">SCI</div>
+        <h3>SCI Razah</h3>
+        <div class="sub">Immobilier</div>
+        <p>Acquisition et gestion de patrimoine immobilier.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="ico" style="font-size:15px">TP2N</div>
+        <h3>TP2N</h3>
+        <div class="sub">Recyclage</div>
+        <p>Recyclage et valorisation des matériaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVENIR ASSOCIÉ -->
+<section id="associe" class="assoc">
+  <div class="wrap">
+    <div class="assoc-grid">
+      <div class="reveal">
+        <div class="sec-label">Cercle privé</div>
+        <h2 class="sec-title">Une voiture, un investisseur.</h2>
+        <p class="sec-sub">Groupe Nara réunit un cercle privé autour de son activité de négoce automobile premium. Le principe est simple et lisible : chaque investisseur finance <strong>une voiture précise</strong> via une <strong>obligation</strong> — un prêt consenti à la société — et perçoit un rendement lors de sa revente. L'accès se fait exclusivement <strong>sur cooptation et sur dossier</strong> ; il n'y a pas d'inscription ouverte au public, et les modalités se discutent en privé.</p>
+        <ul style="list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px">
+          <li style="display:flex;gap:12px;align-items:flex-start"><span class="yellow" style="font-weight:800">01</span><span><strong>Une activité réelle.</strong> Des véhicules d'exception, sourcés et revendus par GT Cars — pas un produit financier abstrait.</span></li>
+          <li style="display:flex;gap:12px;align-items:flex-start"><span class="yellow" style="font-weight:800">02</span><span><strong>Vous êtes créancier, pas actionnaire.</strong> L'obligation est une dette de la société envers vous : vous êtes prioritaire, sur un bien identifié.</span></li>
+          <li style="display:flex;gap:12px;align-items:flex-start"><span class="yellow" style="font-weight:800">03</span><span><strong>Une transparence totale.</strong> Une application dédiée vous donne le suivi de votre véhicule et de votre rendement, à tout moment.</span></li>
+        </ul>
+        <div style="margin-top:26px;padding:18px 20px;border:1px solid rgba(244,196,0,.35);border-radius:14px;background:rgba(244,196,0,.06)">
+          <div class="sec-label" style="margin-bottom:6px">Cadre juridique</div>
+          <p style="margin:0;color:#c8c4ba;line-height:1.6">Le montage — l'émission des obligations — et l'ensemble des contrats sont <strong>conçus et validés par Maître Benjamin Dumont</strong>, avocat en droit des affaires et fiscalité. Chaque investisseur bénéficie ainsi d'un dispositif <strong>encadré, documenté et sécurisé</strong>, du contrat de souscription jusqu'au remboursement.</p>
+        </div>
+      </div>
+      <div class="assoc-card reveal">
+        <div class="big">Vous avez été<br><span class="yellow">orienté vers nous&nbsp;?</span></div>
+        <p>Laissez-nous vos coordonnées : nous vous recontactons pour vous présenter le dispositif en privé.</p>
+        <a class="btn btn-y" href="#contact" style="width:100%;justify-content:center">Prendre contact</a>
+        <a class="btn btn-ghost" href="https://espace.groupe-nara.fr" style="width:100%;justify-content:center;margin-top:12px">Déjà investisseur ? Se connecter →</a>
+        <p style="font-size:12px;color:#8a857b;margin:16px 0 0;line-height:1.5">Rendements non garantis, risque de perte en capital. Ne constitue ni une offre au public ni un conseil en investissement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">Contact</div>
+      <h2 class="sec-title">Prendre contact.</h2>
+      <p class="sec-sub">Une question, un véhicule, ou vous avez été orienté vers nous&nbsp;? Laissez-nous vos coordonnées, nous revenons vers vous.</p>
+    </div>
+    <div class="form-grid">
+      <form class="frm reveal" id="contactForm" novalidate>
+        <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+        <input type="hidden" name="subject" value="Prise de contact — Groupe Nara">
+        <input type="hidden" name="from_name" value="Site Groupe Nara">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="row">
+          <div class="f2"><label>Prénom <span class="req">*</span></label><input type="text" name="prenom" required placeholder="Jean"></div>
+          <div class="f2"><label>Nom <span class="req">*</span></label><input type="text" name="nom" required placeholder="Dupont"></div>
+        </div>
+        <div class="row">
+          <div class="f2"><label>Téléphone <span class="req">*</span></label><input type="tel" name="telephone" required placeholder="06 12 34 56 78"></div>
+          <div class="f2"><label>Email <span class="req">*</span></label><input type="email" name="email" required placeholder="jean.dupont@email.fr"></div>
+        </div>
+        <div class="f2">
+          <label>Qui vous a orienté vers nous&nbsp;? <span class="req">*</span></label>
+          <select name="connu" required>
+            <option value="" disabled selected>— Choisir —</option>
+            <option>Bouche-à-oreille / recommandation</option>
+            <option>GT Cars (showroom)</option>
+            <option>Réseaux sociaux</option>
+            <option>Recherche internet</option>
+            <option>Relation / connaissance</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="f2"><label>Message (facultatif)</label><textarea name="message" placeholder="Quelques mots sur votre projet…"></textarea></div>
+        <label class="consent"><input type="checkbox" name="consentement" required> <span>J'accepte que mes informations soient utilisées pour traiter ma demande. <span class="req">*</span></span></label>
+        <button type="submit" class="btn btn-y" style="width:100%;justify-content:center" id="submitBtn">Envoyer ma demande</button>
+        <div class="form-status" id="formStatus"></div>
+        <div class="form-note">Champs obligatoires (*). Vos données servent uniquement à répondre à votre demande et ne sont jamais cédées.</div>
+      </form>
+
+      <div class="reveal">
+        <div class="ci" style="margin-bottom:14px"><div class="l">Showroom GT Cars</div><div class="v">662 rue des Jonchères, Bât. K<br>69730 Genay</div></div>
+        <div class="ci"><div class="l">Nous joindre</div><div class="v" style="font-size:14.5px;font-weight:400;color:var(--muted);line-height:1.5">Le formulaire est le moyen le plus rapide d'obtenir une réponse de notre équipe.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand" style="font-size:16px">GROUPE<span class="box">NARA</span></div>
+    <div>© <span id="y"></span> Groupe Nara · GT Cars · Power Drive</div>
+    <div><a href="#contact" style="color:var(--yellow);font-weight:600">Nous contacter →</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      const btn = document.getElementById('submitBtn');
+      status.className = 'form-status'; status.textContent = '';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi…';
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json();
+        if (json.success) {
+          status.className = 'form-status ok';
+          status.textContent = 'Merci, votre demande a bien été envoyée. Nous revenons vers vous rapidement.';
+          form.reset();
+        } else {
+          status.className = 'form-status err';
+          status.textContent = json.message || "L'envoi a échoué. Réessayez dans un instant.";
+        }
+      } catch (err) {
+        status.className = 'form-status err';
+        status.textContent = "Connexion impossible. Réessayez dans un instant.";
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  }
+</script>
+</body>
+</html>
